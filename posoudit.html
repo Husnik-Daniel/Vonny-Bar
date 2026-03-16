@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Posoudit vůni</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+function updateValue(value){
+document.getElementById("intenzitaValue").textContent=value;
+}
+
+function validateEmail(){
+let email=document.getElementById("email").value;
+let confirm=document.getElementById("confirmEmail").value;
+
+if(email!==confirm){
+alert("Emailové adresy se neshodují.");
+return false;
+}
+return true;
+}
+</script>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+<a href="index.html">Vonný bar</a>
+</div>
+
+<nav>
+<ul class="menu">
+<li><a href="index.html">Náš bar</a></li>
+<li><a href="posoudit.html">Posoudit vůni</a></li>
+<li><a href="https://github.com/">Můj GitHub</a></li>
+</ul>
+</nav>
+
+</header>
+
+
+<main>
+
+<div class="form-container">
+
+<h2>Posoudit vůni</h2>
+
+<form onsubmit="return validateEmail()">
+
+<label>Název vůně *</label>
+<input type="text" required>
+
+
+<label>Typ vůně</label>
+
+<div class="radio-group">
+
+<label>
+<input type="radio" name="typ"> Květinová
+</label>
+
+<label>
+<input type="radio" name="typ"> Ovocná
+</label>
+
+<label>
+<input type="radio" name="typ"> Kořeněná
+</label>
+
+<label>
+<input type="radio" name="typ"> Experimentální
+</label>
+
+</div>
+
+
+<label>Datum vytvoření vůně</label>
+<input type="date">
+
+
+<label>Intenzita vůně</label>
+<input type="range" min="0" max="100" value="50" oninput="updateValue(this.value)">
+<div>Hodnota: <span id="intenzitaValue">50</span></div>
+
+
+<label>Barva vůně</label>
+<input type="color">
+
+
+<label>Kód vzorku</label>
+<input type="text" pattern="[A-Z]{2}-[0-9]{3}[A-Z]{0,2}" placeholder="VB-123A">
+
+
+<label>Obrázek vzorku</label>
+<input type="file" accept="image/*">
+
+
+<label>Email žadatele</label>
+<input type="email" id="email" required>
+
+
+<label>Potvrzení emailu</label>
+<input type="email" id="confirmEmail" required>
+
+
+<div class="buttons">
+
+<button type="reset">Reset</button>
+<button type="submit">Odeslat</button>
+
+</div>
+
+</form>
+
+</div>
+
+</main>
+
+</body>
+</html>
